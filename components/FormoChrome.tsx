@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import ScrollRevealObserver from "./ScrollRevealObserver";
 
-const cv = "/assets/Saphira_Amethysta_Resume_Apple_ATS.pdf";
+const cv = "/assets/Saphira_Amethysta_Resume_2026.pdf";
 
 export function SiteHeader() {
   return <header className="formo-header"><a href="/" aria-label="Saphira Amethysta home"><img src="/profile-assets/saphira-avatar.png" alt="" /></a><nav aria-label="Main navigation"><a href="/projects">Projects</a><a href="/about">About</a><a className="cv-link" href={cv} download>Download CV ↗</a></nav><details className="mobile-nav"><summary aria-label="Open navigation">☰</summary><nav aria-label="Mobile navigation"><a href="/projects">Projects</a><a href="/about">About</a><a className="cv-link" href={cv} download>Download CV ↗</a></nav></details></header>;

@@ -29,8 +29,8 @@ export default function DaxCaseStudy() {
     <ChapterNav />
 
     <header className="dax-case-hero" id="overview">
-      <h1>Driver Design Library</h1>
-      <p className="dax-case-overline">CITADEL</p>
+      <h1>Prototype Masterfile in Code</h1>
+      <p className="dax-case-overline">Driver Design Library</p>
       <div className="dax-case-overview"><h2>Overview</h2><p>Driver app journeys were being rebuilt from scratch for each AI prototype. I created a searchable, journey-based library that lets Codex reuse existing screens, assets, and source links, making exploration faster and easier to share.</p></div>
       <dl className="dax-case-facts"><div><dt>Challenge</dt><dd>AI prototypes kept rebuilding familiar driver app journeys from scratch, consuming credits and leaving teams to replace assets and reconnect screens manually.</dd></div><div><dt>Solution</dt><dd>A searchable design library that lets an AI agent retrieve existing screens, flows, and source links, then assemble them into reusable demos.</dd></div><div><dt>Prototype comparison</dt><dd>The journey took under 2 minutes to assemble—11.3× faster and using 70–85% fewer Codex credits than a rebuild from scratch.</dd></div><div><dt>Role</dt><dd>I led the initiative, covering product framing, workflow design, prototyping, and design-team enablement.</dd></div></dl>
     </header>

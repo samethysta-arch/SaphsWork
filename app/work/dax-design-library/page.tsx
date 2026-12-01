@@ -3,7 +3,7 @@ import { PageFrame } from "../../../components/FormoChrome";
 import DaxCaseStudy from "../../../components/DaxCaseStudy";
 
 export const metadata: Metadata = {
-  title: "Dax Design Library",
+  title: "Prototype Masterfile in Code",
   description: "A reusable, searchable design library that helps teams create grounded prototypes from existing Driver app journeys.",
 };
 

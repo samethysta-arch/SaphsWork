@@ -56,12 +56,32 @@ export default function WorkPage() {
     <article className="study-content">
       <section className="study-section overview-section" id="overview">
         <h2 data-scroll-reveal>Overview</h2>
-        <p className="overview-lead" data-scroll-reveal>In H2 2026, we introduced a new job card for incoming bookings to increase acceptance rates.</p>
-        <div className="case-summary" data-scroll-reveal aria-label="Case study overview">
-          <div><strong>Challenge</strong><p>Manual Accept encouraged cherry-picking, weakening marketplace fulfilment and leaving Auto-Accept drivers with less desirable jobs.</p></div>
-          <div><strong>Solution</strong><p>Introducing Default Accept to gradually replacing Manual Accept, with fare visibility, differentiated Turbo value, and more explicit decline policy.</p></div>
-          <div><strong>Early result</strong><p>EAR rose by 8.20pp in Semarang and 3.43pp in Palembang. Fulfilment declined by 0.38–1.55pp; timeout-accepted jobs were cancelled 2–3× as often as explicitly accepted jobs.</p></div>
-          <div><strong>Role</strong><p>Lead designer, researcher</p></div>
+        <p className="overview-lead" data-scroll-reveal>A job card is the offer a Grab driver sees when a booking comes in. In Manual Accept, the offer expired if the driver didn’t respond. In Auto-Accept, the booking was accepted when the countdown ended. In H2 2026, we explored a third option that combined automatic acceptance with the ability to decline. We called it Default Accept.</p>
+        <div className="overview-rows" aria-label="Case study overview">
+          <div className="overview-row" data-scroll-reveal>
+            <strong>Problem statement</strong>
+            <NumberedList items={[
+              "Job Card worked differently across modes.",
+              "Manual Accept encouraged cherry-picking, weakening marketplace fulfilment. Less attractive bookings were more likely to pass to drivers using Auto-Accept, and passengers could wait longer for pickup.",
+              "An earlier positive city-level experiment gave us evidence to explore shifting from Manual Accept.",
+            ]} />
+          </div>
+          <div className="overview-row" data-scroll-reveal>
+            <strong>Solution</strong>
+            <p>Designed Default Accept to gradually replace Manual Accept and standardise the job card across the modes.</p>
+          </div>
+          <div className="overview-row" data-scroll-reveal>
+            <strong>How we tested it</strong>
+            <NumberedList items={["On-road usability testing.", "AI-assisted post-evaluation survey."]} />
+          </div>
+          <div className="overview-row" data-scroll-reveal>
+            <strong>Early result</strong>
+            <p>Effective Acceptance Rate rose by 8.20pp in Semarang and 3.43pp in Palembang. Fulfilment declined by 0.38–1.55pp; timeout-accepted jobs were cancelled 2–3× as often as explicitly accepted jobs.</p>
+          </div>
+          <div className="overview-row" data-scroll-reveal>
+            <strong>Role</strong>
+            <p>Lead designer and researcher: defined the experience, led on-road prototype testing, and used AI-assisted research workflows to analyse findings and guide design decisions.</p>
+          </div>
         </div>
       </section>
 
@@ -180,22 +200,24 @@ export default function WorkPage() {
 
         <h3 className="subsection-title" data-scroll-reveal>Key insights</h3>
         <h4 data-scroll-reveal className="numbered-heading"><span>01</span> Overall sentiment</h4>
-        <div className="insight-card" data-scroll-reveal>
+        <div className="insight-card sentiment-insight" data-scroll-reveal>
           <b>Most drivers in the Manual Accept-heavy focus groups recognised Default Accept as auto-accept. Majority of them used only one app and did not express an intention to start using multiple apps.</b>
-          <p>In Semarang, drivers responded positively because Default Accept prevented account timeouts caused by missed bookings.</p>
-          <p>In Palembang, sentiment was more neutral: drivers felt they had to stay alert to decline a booking.</p>
+          <div className="insight-supporting-copy">
+            <p>In Semarang, drivers responded positively because Default Accept prevented account timeouts caused by missed bookings.</p>
+            <p>In Palembang, sentiment was more neutral: drivers felt they had to stay alert to decline a booking.</p>
+          </div>
         </div>
 
         <h4 data-scroll-reveal className="numbered-heading"><span>02</span> What contributed to post-acceptance cancellations and DIPC?</h4>
-          <Visual src="/work-assets/timeout-accept.png" alt="Timeout acceptance" className="insight-visual" reveal />
-        <div className="insight-card" data-scroll-reveal>
+          <Visual src="/work-assets/timeout-accept.png" alt="Timeout acceptance" className="insight-visual timeout-chart" reveal />
+        <div className="timeout-insight-copy" data-scroll-reveal>
           <b>In both cities, 14% of offers are timed out. After a timeout acceptance, most drivers continued the booking; some cancelled when the pickup was more than 2–3 km away.</b>
           <p>Main reasons for timeout acceptance mostly something out of our control:</p>
           <NumberedList items={["Driving in traffic or rain;", "Taking a break, praying, refuelling, or using the restroom;", "Finishing another trip or receiving a stacked booking;", "Low booking volume, a missed ringtone, weak signal, or a slow device."]} />
         </div>
 
         <h4 data-scroll-reveal className="numbered-heading"><span>03</span> Drivers who felt negatively about Default Accept mainly described missing bookings because they were not alerted in time.</h4>
-        <Visual src="/work-assets/alert-timer.png" alt="Default Accept alert and timer" className="insight-visual" reveal />
+        <Visual src="/work-assets/alert-timer.png" alt="Default Accept alert and timer" className="insight-visual alert-timer-visual" reveal />
         <div className="finding-grid numbered-findings" data-scroll-reveal>
           <div><i>1</i><h4>Drivers were accustomed to their own alert tones.</h4><p>Some perceived the tone as too soft, inaudible, or absent. A production bug also prevented drivers from setting a custom ringtone.</p></div>
           <div><i>2</i><h4>Drivers perceived the timer as 10 seconds, although it lasted 15 seconds.</h4><p>Across Semarang and Palembang, the middle 80% of drivers had only 9–13 seconds to notice, assess, and act. Mataram was similar at 9–14 seconds.</p></div>
@@ -203,10 +225,12 @@ export default function WorkPage() {
 
         <h4 data-scroll-reveal className="numbered-heading"><span>04</span> Usability</h4>
         <Visual src="/work-assets/usability-buttons.png" alt="Button usability comparison" className="usability-visual" reveal />
-        <div className="insight-card" data-scroll-reveal>
+        <div className="insight-card usability-insight" data-scroll-reveal>
           <b>Drivers relied on muscle memory and did not initially notice the button change.</b>
-          <p>As in the Singapore research, they relied mainly on button position: left meant cancel or reject, and right meant accept.</p>
-          <p>Once noticed, the change did not feel significant; drivers were neutral about it. Their understanding largely came from prior education through Inbox or official communications.</p>
+          <div className="insight-supporting-copy">
+            <p>As in the Singapore research, they relied mainly on button position: left meant cancel or reject, and right meant accept.</p>
+            <p>Once noticed, the change did not feel significant; drivers were neutral about it. Their understanding largely came from prior education through Inbox or official communications.</p>
+          </div>
         </div>
       </section>
 
