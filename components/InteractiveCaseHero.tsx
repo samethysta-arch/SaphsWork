@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -16,6 +16,23 @@ const layers = [
 
 export default function InteractiveCaseHero() {
   const heroRef = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selected === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+      if (event.key === "ArrowLeft") setSelected((current) => current === null ? null : (current + layers.length - 1) % layers.length);
+      if (event.key === "ArrowRight") setSelected((current) => current === null ? null : (current + 1) % layers.length);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selected]);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -68,12 +85,20 @@ export default function InteractiveCaseHero() {
   }, []);
 
   return <section ref={heroRef} className="study-hero" aria-labelledby="case-title">
-    <div className="hero-collage" aria-hidden="true">
-      {layers.map(({ src, alt, className, depth }) => <div key={src} className={`hero-layer ${className}`} data-parallax-depth={depth}>
-        <img src={`${basePath}/work-assets/hero/${src}`} alt={alt} />
+    <div className="hero-collage">
+      {layers.map(({ src, alt, className, depth }, index) => <div key={src} className={`hero-layer ${className}`} data-parallax-depth={depth}>
+        <button className="hero-image-button" type="button" onClick={() => setSelected(index)} aria-label={`Enlarge ${alt}`}>
+          <img src={`${basePath}/work-assets/hero/${src}`} alt={alt} />
+        </button>
       </div>)}
     </div>
     <h1 id="case-title">Default Accept</h1>
     <a className="hero-category" href="/#top">B O O K I N G&nbsp; EXPERIENCE&nbsp; REDESIGN</a>
+    {selected !== null && <div className="job-card-lightbox hero-lightbox" role="dialog" aria-modal="true" aria-label={`${layers[selected].alt} image`} onClick={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+      <button className="job-card-lightbox-close" type="button" onClick={() => setSelected(null)} aria-label="Close image viewer">×</button>
+      <button className="job-card-lightbox-prev" type="button" onClick={() => setSelected((selected + layers.length - 1) % layers.length)} aria-label="Previous image">‹</button>
+      <figure><img src={`${basePath}/work-assets/hero/${layers[selected].src}`} alt={layers[selected].alt} /><figcaption>{layers[selected].alt} · {selected + 1} of {layers.length}</figcaption></figure>
+      <button className="job-card-lightbox-next" type="button" onClick={() => setSelected((selected + 1) % layers.length)} aria-label="Next image">›</button>
+    </div>}
   </section>;
 }

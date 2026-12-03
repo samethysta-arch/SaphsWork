@@ -221,6 +221,28 @@ body{--bg:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;background:#fff;color:
 .work-html .variant-table thead th{width:25%;vertical-align:bottom;font-size:11px;letter-spacing:.08em;font-weight:600}
 .work-html .variant-table thead th:first-child{width:20%}
 .work-html .variant-table thead img{display:block;width:100%;height:150px;margin-bottom:14px;object-fit:contain}
+.work-html .job-card-thumb{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.work-html .variant-table .job-card-thumb img{transition:transform .18s ease}
+.work-html .job-card-thumb:hover img{transform:scale(1.035)}
+.work-html .job-card-lightbox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:84px 88px 48px;background:rgba(12,15,18,.86);backdrop-filter:blur(8px);overflow:hidden}
+.work-html .job-card-lightbox figure{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(100%,900px);height:100%;min-height:0;margin:0}
+.work-html .job-card-lightbox figure img{display:block;width:100%;height:0;min-height:0;flex:1 1 auto;object-fit:contain}
+.work-html .job-card-lightbox figcaption{color:#fff;font-size:14px}
+.work-html .job-card-lightbox button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(255,255,255,.12);color:white;font-size:32px;line-height:1;cursor:pointer}
+.work-html .job-card-lightbox button:hover{background:rgba(255,255,255,.24)}
+.work-html .job-card-lightbox-close{top:24px;right:24px}
+.work-html .job-card-lightbox-prev{left:24px;top:50%;transform:translateY(-50%)}
+.work-html .job-card-lightbox-next{right:24px;top:50%;transform:translateY(-50%)}
+.work-html .hero-image-button{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.work-html .hero-image-button img{inset:0;width:100%;height:100%;object-fit:cover}
+.work-html .hero-image-button:focus-visible{outline:3px solid #2878ff;outline-offset:3px}
+.work-html .hero-lightbox{z-index:1100;padding:64px 88px 48px}
+.work-html .hero-lightbox figure{width:min(100%,1200px)}
+.work-html .hero-lightbox figure img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain}
+.work-html .lightbox-visual-trigger{display:block;padding:0;border:0;background:transparent;text-align:left;cursor:zoom-in}
+.work-html .lightbox-visual-trigger img{display:block;width:100%;height:auto}
+.work-html .participant-lightbox figure{width:min(100%,1200px)}
+.work-html .participant-lightbox figure img{display:block;width:100%;height:0;min-height:0;flex:1 1 auto;max-height:calc(100svh - 150px);object-fit:contain}
 .work-html .variant-table tbody th{color:#777;font-weight:500}
 .work-html .variant-table tr:last-child th,.work-html .variant-table tr:last-child td{border-bottom:0}
 .work-html .study-visual{display:block;width:min(790px,100%);max-width:100%;height:auto;margin:24px 0 0;border-radius:12px;object-fit:contain}
@@ -423,9 +445,10 @@ body{--bg:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;background:#fff;color:
 .work-html .case-chapter-back{display:flex;flex:none;align-items:center;gap:7px;min-height:44px;padding:0 14px;color:#0b1827;text-decoration:none;white-space:nowrap;font-size:17px;font-weight:550}
 .work-html .case-chapter-back:hover,.work-html .case-chapter-back:focus-visible{color:#000}
 .work-html .case-chapter-divider{flex:none;width:1px;height:32px;margin:0 14px;background:#c9cbd0}
+.work-html .case-chapter-menu-toggle{display:none}
 .work-html .case-chapter-tabs{display:flex;align-items:center;gap:3px;min-width:0;height:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none}
 .work-html .case-chapter-tabs::-webkit-scrollbar{display:none}
-.work-html .case-chapter-tabs a{display:flex;flex:0 0 auto;align-items:center;justify-content:center;max-width:166px;min-height:48px;padding:0 17px;border-radius:999px;color:#62666b;text-decoration:none;font-size:17px;font-weight:450;line-height:1.2;white-space:nowrap;transition:background-color .2s,color .2s}
+.work-html .case-chapter-tabs a{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:48px;padding:0 17px;border-radius:999px;color:#62666b;text-decoration:none;font-size:17px;font-weight:450;line-height:1.2;white-space:nowrap;transition:background-color .2s,color .2s}
 .work-html .case-chapter-tabs a span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .work-html .case-chapter-tabs a:hover{background:rgba(255,255,255,.62);color:#0b1827}
 .work-html .case-chapter-tabs a.is-active{background:#fff;color:#0b1827;font-weight:550}
@@ -435,14 +458,19 @@ body{--bg:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;background:#fff;color:
   .work-html .case-chapter-nav{height:60px;padding:5px 9px 5px 11px}
   .work-html .case-chapter-back{padding-inline:10px;font-size:15px}
   .work-html .case-chapter-divider{height:28px;margin-inline:8px}
-  .work-html .case-chapter-tabs a{max-width:140px;min-height:46px;padding-inline:14px;font-size:15px}
+  .work-html .case-chapter-tabs a{min-height:46px;padding-inline:14px;font-size:15px}
 }
 @media(max-width:700px){
   .work-html .case-chapter-nav-position{top:8px}
   .work-html .case-chapter-nav{width:calc(100% - 24px);height:54px;margin-top:12px;padding:4px 6px 4px 9px}
   .work-html .case-chapter-back{gap:4px;padding-inline:7px;font-size:13px}
   .work-html .case-chapter-divider{height:24px;margin-inline:5px}
-  .work-html .case-chapter-tabs a{max-width:116px;min-height:44px;padding-inline:12px;font-size:13px}
+  .work-html .case-chapter-back span{font-size:12px}
+  .work-html .case-chapter-menu-toggle{display:flex;flex:none;width:42px;height:42px;margin-left:auto;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:0;border-radius:50%;background:#fff;color:#111}
+  .work-html .case-chapter-menu-toggle span{width:17px;height:1.5px;background:currentColor}
+  .work-html .case-chapter-tabs{display:none;position:absolute;top:calc(100% + 10px);right:12px;width:min(260px,calc(100vw - 24px));height:auto;padding:8px;flex-direction:column;align-items:stretch;gap:2px;border:1px solid #eee;border-radius:18px;background:rgba(255,255,255,.98);box-shadow:0 12px 32px rgba(0,0,0,.12)}
+  .work-html .case-chapter-tabs.is-open{display:flex}
+  .work-html .case-chapter-tabs a{justify-content:flex-start;min-height:44px;padding:0 14px;font-size:14px}
   .work-html .study-content .study-section{scroll-margin-top:84px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -566,6 +594,10 @@ body{--bg:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;background:#fff;color:
 .work-html #impact .impact-list small{font-size:17px;line-height:1.5}
 .work-html #impact .impact-chart{width:min(100%,960px);margin:44px auto 0;border:0;border-radius:0}
 .work-html .study-content :is(h3,h4).numbered-heading{scroll-margin-top:112px}
+.work-html .study-content #design{width:min(100%,1080px);margin-inline:auto;padding-inline:0;text-align:left}
+.work-html #evaluative-research .numbered-heading{align-items:flex-start}
+.work-html #evaluative-research .numbered-heading>span{flex:0 0 auto;min-width:24px}
+.work-html .research-methods>div>img[src*="rebot-agent"]{width:58px;height:58px;border-radius:50%;background:#eff8f1;object-fit:cover}
 .work-html [data-scroll-reveal].scroll-reveal-ready{transform:translate3d(0,24px,0);transition-duration:.62s}
 .work-html [data-scroll-reveal].scroll-reveal-ready.is-revealed{transform:translate3d(0,0,0)}
 @media(max-width:900px){
@@ -587,6 +619,17 @@ body{--bg:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;background:#fff;color:
   .work-html .case-summary>div{grid-template-columns:105px minmax(0,1fr);gap:16px;min-height:0;padding:14px 0}
   .work-html .case-summary strong,.work-html .case-summary p{font-size:15px}
   .work-html .study-content :is(h3,h4).numbered-heading{margin-top:32px;font-size:21px}
+  .work-html #evaluative-research .numbered-heading{gap:7px;font-size:19px}
+  .work-html #evaluative-research .numbered-heading>span{min-width:22px}
+  .work-html .job-card-lightbox{padding:64px 48px 36px}
+  .work-html .job-card-lightbox figure{width:100%;height:100%}
+  .work-html .job-card-lightbox button{width:42px;height:42px;font-size:28px}
+  .work-html .job-card-lightbox-close{top:16px;right:16px}
+  .work-html .job-card-lightbox-prev{left:8px}
+  .work-html .job-card-lightbox-next{right:8px}
+  .work-html .hero-lightbox{padding:64px 48px 36px}
+  .work-html .hero-lightbox figure img{max-height:calc(100svh - 130px)}
+  .work-html .participant-lightbox figure img{max-height:calc(100svh - 130px)}
   .work-html .finding-grid,.work-html .participant-gallery,.work-html .research-methods{grid-template-columns:1fr;gap:30px}
   .work-html .finding-grid h4{font-size:21px}
   .work-html .finding-grid p,.work-html .research-methods p{font-size:16px}

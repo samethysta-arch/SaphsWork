@@ -3,28 +3,26 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 const chapters = [
-  { id: "overview", label: "Overview" },
-  { id: "why-default-accept", label: "Why Default Accept" },
+  { id: "why-default-accept", label: "Background" },
   { id: "goal", label: "Goal" },
   { id: "concept", label: "Concept" },
   { id: "research", label: "Research" },
+  { id: "evaluative-research", label: "Evaluative Research" },
   { id: "design", label: "Design" },
-  { id: "impact", label: "Experiment impact" },
-  { id: "evaluative-research", label: "Evaluative research" },
-  { id: "whats-next", label: "What’s next" },
 ] as const;
 
 type ChapterId = (typeof chapters)[number]["id"];
 
 export default function CaseChapterNav() {
-  const [active, setActive] = useState<ChapterId>("overview");
+  const [active, setActive] = useState<ChapterId | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const tabsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let frame = 0;
     const updateActive = () => {
       frame = 0;
-      let current: ChapterId = "overview";
+      let current: ChapterId | null = null;
       const readingLine = Math.min(360, window.innerHeight * 0.42);
       for (const chapter of chapters) {
         const section = document.getElementById(chapter.id);
@@ -72,13 +70,15 @@ export default function CaseChapterNav() {
     section.scrollIntoView({ behavior: "instant", block: "start" });
     window.history.pushState(null, "", `#${id}`);
     setActive(id);
+    setMenuOpen(false);
   };
 
   return <div className="case-chapter-nav-position">
     <nav className="case-chapter-nav" aria-label="Case study chapters">
-      <a className="case-chapter-back" href="/projects/">← <span>Projects</span></a>
+      <a className="case-chapter-back" href="/projects/">← <span>Back to Projects</span></a>
       <span className="case-chapter-divider" aria-hidden="true" />
-      <div className="case-chapter-tabs" ref={tabsRef}>
+      <button className="case-chapter-menu-toggle" type="button" aria-label={menuOpen ? "Close chapter menu" : "Open chapter menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><span /><span /><span /></button>
+      <div className={`case-chapter-tabs${menuOpen ? " is-open" : ""}`} ref={tabsRef}>
         {chapters.map(({ id, label }) => <a
           key={id}
           href={`#${id}`}
